@@ -59,7 +59,7 @@ button,input,select{font:inherit}
 .callout .label{font:10px "DM Mono",monospace;letter-spacing:.14em;color:var(--rust);text-transform:uppercase}
 .dark .callout .label{color:var(--gold)}
 .callout p{font:italic 21px/1.45 "Playfair Display",serif;margin:12px 0}
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:28px}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:28px}
 .stat-card{padding:22px 0;border-top:1px solid var(--line)}
 .dark .stat-card{border-color:var(--darkline)}
 .stat-card strong{display:block;font:500 34px "Playfair Display",serif}
@@ -97,7 +97,7 @@ button,input,select{font:inherit}
 .modal-content p{font-size:13px;line-height:1.9;color:#666158;margin-top:25px}
 .modal-link{display:inline-block;margin-top:12px;font:10px "DM Mono",monospace;text-decoration:underline}
 @media(max-width:850px){.nav{gap:12px}.section{padding:75px 6vw}.hero{padding-left:7vw;padding-right:7vw}.poster-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.section-head{grid-template-columns:65px 1fr}.intro-strip{padding:20px 7vw}}
-@media(max-width:560px){.topbar{padding:0 5vw}.nav a:nth-child(n+3){display:none}.hero{min-height:620px;padding-top:130px}.hero-bottom{margin-top:55px}.intro-strip{align-items:flex-start;flex-direction:column;gap:8px}.section-head{display:block}.chapter{margin-bottom:18px}.poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.stat-row{grid-template-columns:1fr 1fr}.modal-box{grid-template-columns:1fr}.modal-poster{height:270px;min-height:0}.modal-poster img{object-position:center 30%}.modal-content{padding:28px 24px}.footer{flex-direction:column}}
+@media(max-width:560px){.stat-row{grid-template-columns:1fr 1fr}.topbar{padding:0 5vw}.nav a:nth-child(n+3){display:none}.hero{min-height:620px;padding-top:130px}.hero-bottom{margin-top:55px}.intro-strip{align-items:flex-start;flex-direction:column;gap:8px}.section-head{display:block}.chapter{margin-bottom:18px}.poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.stat-row{grid-template-columns:1fr 1fr}.modal-box{grid-template-columns:1fr}.modal-poster{height:270px;min-height:0}.modal-poster img{object-position:center 30%}.modal-content{padding:28px 24px}.footer{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -118,48 +118,48 @@ button,input,select{font:inherit}
 <div class="intro-strip"><strong>“What makes a film stay with us?”</strong><span class="mono">A DATA-DRIVEN EXPLORATION OF CINEMA</span></div>
 
 <section class="section" id="timeline">
-  <div class="section-head"><div class="chapter">01 / TIME</div><div><h2>时间留下了<br><em>哪些经典？</em></h2><p class="section-lead">把250部电影放回时间轴，我们可以观察这份榜单中的电影来自哪些年代。这里呈现的是榜单样本的年代构成，而不是全球电影产量的变化。</p></div></div>
+  <div class="section-head"><div class="chapter">01 / THE TIMELINE</div><div><h2>时间留下了<br><em>哪些经典？</em></h2><p class="section-lead">把250部电影放回时间轴，我们可以观察这份榜单中的电影来自哪些年代。这里呈现的是榜单样本的年代构成，而不是全球电影产量的变化。</p></div></div>
   <div class="two-col">
     <div><div class="big-fact"><strong id="peak-count">87</strong><span>部电影来自1990—2009年</span></div><p class="section-lead">在这份榜单中，1990—2009年是电影数量最多的年代区间。榜单构成受到评选规则、观众投票和样本选择影响，不能直接代表电影史的整体产量。</p></div>
     <div class="callout"><div class="label">A NOTE ON TIME</div><p>电影的“经典”并不只属于某一个年代。不同世代的作品，在同一份榜单中相遇。</p></div>
   </div>
-  <div class="chart-wrap"><div id="timelineChart" class="chart"></div></div>
+  <div class="two-col"><div class="chart-wrap"><div id="timelineChart" class="chart"></div></div><div class="chart-wrap"><div id="yearChart" class="chart"></div></div></div>
   <p class="note">统计口径：按 startYear 将电影划分为五个年代区间；数据来自本项目所用 IMDb Top 250 CSV。</p>
 </section>
 
 <section class="section dark" id="world">
-  <div class="section-head"><div class="chapter">02 / ORIGIN</div><div><h2>电影从哪里来？<br><em>一张世界图景</em></h2><p class="section-lead">电影跨越语言与国界。榜单中的国家和地区分布，呈现出一种并不均衡的全球电影图景。</p></div></div>
+  <div class="section-head"><div class="chapter">02 / CINEMA WITHOUT BORDERS</div><div><h2>电影从哪里来？<br><em>一张世界图景</em></h2><p class="section-lead">电影跨越语言与国界。榜单中的国家和地区分布，呈现出一种并不均衡的全球电影图景。</p></div></div>
   <div class="two-col">
     <div><div class="big-fact"><strong>194</strong><span>部电影标注有美国来源</span></div><p class="section-lead">美国在这份榜单中出现频率最高。英国、法国、日本等国家和地区也有作品进入榜单。</p></div>
     <div class="callout"><div class="label">READ THE DATA CAREFULLY</div><p>一部电影可能有多个国家或地区来源，因此各国计数存在重叠，不能简单相加为250。</p></div>
   </div>
-  <div class="chart-wrap"><div id="countryChart" class="chart"></div></div>
+  <div class="two-col"><div class="chart-wrap"><div id="countryChart" class="chart"></div></div><div class="chart-wrap"><div id="languageChart" class="chart"></div></div></div>
   <p class="note">国家代码按数据集 countriesOfOrigin 字段统计；一部电影可计入多个国家/地区。</p>
 </section>
 
 <section class="section" id="genres">
-  <div class="section-head"><div class="chapter">03 / GENRE</div><div><h2>类型的引力<br><em>什么故事更常被记住？</em></h2><p class="section-lead">剧情、冒险、犯罪、动作……不同类型在榜单中的出现频率并不相同。电影类型标签可以重叠，因此这是一张多标签分布图。</p></div></div>
+  <div class="section-head"><div class="chapter">03 / THE LANGUAGE OF FILM</div><div><h2>类型的引力<br><em>什么故事更常被记住？</em></h2><p class="section-lead">剧情、冒险、犯罪、动作……不同类型在榜单中的出现频率并不相同。电影类型标签可以重叠，因此这是一张多标签分布图。</p></div></div>
   <div class="two-col">
     <div><div class="big-fact"><strong>179</strong><span>部电影包含 Drama 标签</span></div><p class="section-lead">Drama 是出现频率最高的类型标签。它并不意味着179部电影都只属于剧情片，而是这些电影的类型标签中包含 Drama。</p></div>
     <div class="callout"><div class="label">GENRE IS NOT A BOX</div><p>一部电影可以同时属于多个类型。类型不是互斥的分类，而是理解电影的不同入口。</p></div>
   </div>
-  <div class="chart-wrap"><div id="genreChart" class="chart"></div></div>
+  <div class="two-col"><div class="chart-wrap"><div id="genreChart" class="chart"></div></div><div class="chart-wrap"><div id="heatChart" class="chart"></div></div></div>
   <p class="note">统计口径：逐部读取 genres 多标签字段，对每个类型计数。</p>
 </section>
 
 <section class="section dark" id="ratings">
-  <div class="section-head"><div class="chapter">04 / RATINGS</div><div><h2>分数之外<br><em>谁在为电影投票？</em></h2><p class="section-lead">评分是观众评价的一个切面，投票人数则反映了参与评价的规模。两者之间是否存在关系？把每部电影放到同一张图里观察。</p></div></div>
+  <div class="section-head"><div class="chapter">04 / BEYOND THE RATINGS</div><div><h2>分数之外<br><em>谁在为电影投票？</em></h2><p class="section-lead">评分是观众评价的一个切面，投票人数则反映了参与评价的规模。两者之间是否存在关系？把每部电影放到同一张图里观察。</p></div></div>
   <div class="stat-row">
     <div class="stat-card"><strong id="avg-rating">8.31</strong><span>平均 IMDb 评分</span></div>
     <div class="stat-card"><strong id="avg-runtime">132 min</strong><span>平均片长</span></div>
-    <div class="stat-card"><strong id="corr-value">0.56</strong><span>评分与投票人数相关系数</span></div>
+    <div class="stat-card"><strong id="corr-value">0.56</strong><span>评分与投票人数相关系数</span></div><div class="stat-card"><strong id="median-votes">—</strong><span>投票人数中位数</span></div>
   </div>
-  <div class="chart-wrap"><div id="scatterChart" class="chart"></div></div>
+  <div class="chart-wrap"><div id="scatterChart" class="chart"></div></div><div class="two-col"><div class="chart-wrap"><div id="runtimeChart" class="chart"></div></div><div class="chart-wrap"><div id="ratingChart" class="chart"></div></div></div><div class="chart-wrap"><div id="metaChart" class="chart"></div></div>
   <p class="note">每个点代表一部电影。横轴为 IMDb 投票人数（对数刻度），纵轴为平均评分。相关系数为本数据集内的 Pearson 相关，不代表因果关系。</p>
 </section>
 
 <section class="section gallery-section" id="collection">
-  <div class="section-head"><div class="chapter">05 / ARCHIVE</div><div><h2>电影收藏室<br><em>250个故事，等待重看</em></h2><p class="section-lead">在这份榜单中自由探索。搜索电影名称，或按类型筛选；点击海报查看电影简介与评分信息。</p></div></div>
+  <div class="section-head"><div class="chapter">05 / THE FILM ARCHIVE</div><div><h2>电影收藏室<br><em>250个故事，等待重看</em></h2><p class="section-lead">在这份榜单中自由探索。搜索电影名称，或按类型筛选；点击海报查看电影简介与评分信息。</p></div></div>
   <div class="gallery-tools">
     <input id="searchInput" type="search" placeholder="搜索电影名称…">
     <select id="genreFilter"><option value="">全部类型</option></select>
@@ -212,6 +212,32 @@ Plotly.newPlot("timelineChart",[{x:yearBins.map(x=>x[0]),y:yearCounts,type:"bar"
 Plotly.newPlot("countryChart",[{x:countryEntries.map(x=>x[1]),y:countryEntries.map(x=>(countryNames[x[0]]||x[0])+"  ·  "+x[0]),type:"bar",orientation:"h",marker:{color:countryEntries.map((x,i)=>i===0?GOLD:"#77736b")},text:countryEntries.map(x=>x[1]),textposition:"outside",hovertemplate:"%{y}<br>%{x} 部<extra></extra>"}],{...commonLayout,font:{family:"DM Sans, sans-serif",color:"#f0eee7",size:11},margin:{l:120,r:40,t:20,b:35},xaxis:{gridcolor:"rgba(240,238,231,.12)",title:"电影数量"},yaxis:{autorange:"reversed",tickfont:{color:"#d7d2c8"}}},{displayModeBar:false,responsive:true});
 Plotly.newPlot("genreChart",[{x:genreEntries.slice(0,12).map(x=>x[1]),y:genreEntries.slice(0,12).map(x=>x[0]),type:"bar",orientation:"h",marker:{color:genreEntries.slice(0,12).map((x,i)=>i===0?RUST:"#a9a092")},text:genreEntries.slice(0,12).map(x=>x[1]),textposition:"outside",hovertemplate:"%{y}<br>%{x} 部<extra></extra>"}],{...commonLayout,margin:{l:100,r:35,t:20,b:35},xaxis:{gridcolor:"rgba(23,23,20,.10)",title:"包含该类型标签的电影数量"},yaxis:{autorange:"reversed"}},{displayModeBar:false,responsive:true});
 Plotly.newPlot("scatterChart",[{x:MOVIES.map(m=>Math.max(1,m.votes)),y:MOVIES.map(m=>m.rating),mode:"markers",type:"scatter",text:MOVIES.map(m=>m.title),customdata:MOVIES.map(m=>[m.year,m.runtime]),marker:{size:8,color:MOVIES.map(m=>m.runtime||120),colorscale:[[0,"#77736b"],[1,GOLD]],opacity:.72,line:{width:.5,color:"#f0eee7"}},hovertemplate:"<b>%{text}</b><br>评分：%{y}<br>投票人数：%{x:,}<br>年份：%{customdata[0]}<br>片长：%{customdata[1]} 分钟<extra></extra>"}],{...commonLayout,font:{family:"DM Sans, sans-serif",color:"#f0eee7",size:11},margin:{l:55,r:25,t:20,b:55},xaxis:{type:"log",gridcolor:"rgba(240,238,231,.12)",title:"IMDb 投票人数（对数刻度）"},yaxis:{range:[7.9,9.4],gridcolor:"rgba(240,238,231,.12)",title:"IMDb 平均评分"}},{displayModeBar:false,responsive:true});
+
+// Additional editorial charts: year-by-year, language, genre x decade, runtime, rating and metascore.
+const languageCounts=listCounts("languages");
+const languageNames={"en":"英语","fr":"法语","de":"德语","es":"西班牙语","ja":"日语","it":"意大利语","la":"拉丁语","ru":"俄语","ar":"阿拉伯语","hi":"印地语","he":"希伯来语","yi":"意第绪语","ko":"韩语","vi":"越南语","pl":"波兰语"};
+const darkLayout={...commonLayout,font:{family:"DM Sans, PingFang SC, Microsoft YaHei, sans-serif",color:"#f0eee7",size:11},margin:{l:65,r:25,t:20,b:55},xaxis:{gridcolor:"rgba(240,238,231,.12)"},yaxis:{gridcolor:"rgba(240,238,231,.12)"}};
+const decadeYears={};
+MOVIES.forEach(m=>{if(m.year)decadeYears[m.year]=(decadeYears[m.year]||0)+1;});
+const yearKeys=Object.keys(decadeYears).map(Number).sort((a,b)=>a-b);
+Plotly.newPlot("yearChart",[{x:yearKeys,y:yearKeys.map(y=>decadeYears[y]),type:"scatter",mode:"lines+markers",line:{color:RUST,width:2},marker:{size:5,color:GOLD},hovertemplate:"%{x} 年<br>%{y} 部电影<extra></extra>"}],{...commonLayout,title:{text:"YEAR BY YEAR / 逐年入选数量",font:{family:"DM Mono",size:10,color:MUTED}},xaxis:{title:"上映年份",gridcolor:"rgba(23,23,20,.10)"},yaxis:{title:"电影数量",gridcolor:"rgba(23,23,20,.10)"}},{displayModeBar:false,responsive:true});
+const langEntries=Object.entries(languageCounts).sort((a,b)=>b[1]-a[1]).slice(0,12);
+Plotly.newPlot("languageChart",[{x:langEntries.map(x=>x[1]),y:langEntries.map(x=>(languageNames[x[0]]||x[0])+" · "+x[0]),type:"bar",orientation:"h",marker:{color:langEntries.map((x,i)=>i===0?GOLD:"#77736b")},text:langEntries.map(x=>x[1]),textposition:"outside",hovertemplate:"%{y}<br>%{x} 部电影<extra></extra>"}],{...darkLayout,title:{text:"LANGUAGES / 语言分布",font:{family:"DM Mono",size:10,color:GOLD}},margin:{l:115,r:35,t:45,b:35},xaxis:{title:"电影数量"},yaxis:{autorange:"reversed",tickfont:{color:"#d7d2c8"}}},{displayModeBar:false,responsive:true});
+const heatGenres=["Drama","Adventure","Crime","Action","Comedy","Mystery","Animation","Biography","War","Sci-Fi"];
+const heatZ=heatGenres.map(g=>yearBins.map(b=>MOVIES.filter(m=>m.year>=b[1]&&m.year<=b[2]&&(m.genres||[]).includes(g)).length));
+Plotly.newPlot("heatChart",[{z:heatZ,x:yearBins.map(b=>b[0]),y:heatGenres.map(g=>({"Drama":"剧情","Adventure":"冒险","Crime":"犯罪","Action":"动作","Comedy":"喜剧","Mystery":"悬疑","Animation":"动画","Biography":"传记","War":"战争","Sci-Fi":"科幻"}[g])),type:"heatmap",colorscale:[[0,"#292824"],[.45,"#806a55"],[1,GOLD]],hovertemplate:"%{y}<br>%{x}<br>%{z} 部电影<extra></extra>",colorbar:{tickfont:{color:"#ddd6c8"}}}],{...darkLayout,title:{text:"GENRE × DECADE / 类型与年代",font:{family:"DM Mono",size:10,color:GOLD}},margin:{l:85,r:20,t:45,b:65},xaxis:{tickangle:-20},yaxis:{autorange:"reversed"}},{displayModeBar:false,responsive:true});
+function makeBins(values,min,max,step){const labels=[],counts=[];for(let x=min;x<max;x+=step){labels.push(x+"–"+(x+step-1));counts.push(values.filter(v=>v>=x&&v<x+step).length);}return {labels,counts};}
+const runtimeValues=MOVIES.map(m=>m.runtime).filter(v=>v!=null);
+const rb=makeBins(runtimeValues,30,390,30);
+Plotly.newPlot("runtimeChart",[{x:rb.labels,y:rb.counts,type:"bar",marker:{color:RUST},hovertemplate:"片长 %{x} 分钟<br>%{y} 部电影<extra></extra>"}],{...darkLayout,title:{text:"RUNNING TIME / 片长分布",font:{family:"DM Mono",size:10,color:GOLD}},xaxis:{title:"片长区间（分钟）",tickangle:-35},yaxis:{title:"电影数量"}},{displayModeBar:false,responsive:true});
+const ratingValues=MOVIES.map(m=>m.rating).filter(v=>v!=null);
+const qbins=makeBins(ratingValues,7.9,9.5,.2);
+Plotly.newPlot("ratingChart",[{x:qbins.labels,y:qbins.counts,type:"bar",marker:{color:GOLD},hovertemplate:"评分 %{x}<br>%{y} 部电影<extra></extra>"}],{...darkLayout,title:{text:"RATING DISTRIBUTION / 评分分布",font:{family:"DM Mono",size:10,color:GOLD}},xaxis:{title:"评分区间",tickangle:-35},yaxis:{title:"电影数量"}},{displayModeBar:false,responsive:true});
+const metaMovies=MOVIES.filter(m=>m.metascore!=null&&m.rating!=null);
+Plotly.newPlot("metaChart",[{x:metaMovies.map(m=>m.metascore),y:metaMovies.map(m=>m.rating),text:metaMovies.map(m=>m.title),mode:"markers",type:"scatter",marker:{size:8,color:RUST,opacity:.75,line:{width:.5,color:"#f0eee7"}},hovertemplate:"%{text}<br>媒体评分：%{x}<br>IMDb评分：%{y}<extra></extra>"}],{...darkLayout,title:{text:"AUDIENCE VS. CRITICS / 观众与媒体评分",font:{family:"DM Mono",size:10,color:GOLD}},xaxis:{title:"媒体评分（Metascore）"},yaxis:{title:"IMDb 评分",range:[7.9,9.4]}},{displayModeBar:false,responsive:true});
+const sortedVotes=MOVIES.map(m=>m.votes||0).sort((a,b)=>a-b);
+document.getElementById("median-votes").textContent=Math.round(sortedVotes[Math.floor(sortedVotes.length/2)]/10000)+" 万";
+
 const genreFilter=document.getElementById("genreFilter");
 [...new Set(MOVIES.flatMap(m=>m.genres))].sort().forEach(g=>{const o=document.createElement("option");o.value=g;o.textContent=g;genreFilter.appendChild(o);});
 let visibleLimit=30;
